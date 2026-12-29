@@ -12,6 +12,7 @@ import type {
 import { Text } from '@earendil-works/pi-tui';
 import { beforeEach, describe, expect, it } from 'vitest';
 
+import { stampOf } from '../../roam/stamps.ts';
 import extension, {
   _reset,
   CUSTOM_TYPE,
@@ -123,6 +124,18 @@ describe('message-timestamps', () => {
     it('formats UTC timestamp without milliseconds', () => {
       const ts = new Date('2026-06-05T21:44:02.123Z').getTime();
       expect(fmtUtc(ts)).toBe('2026-06-05T21:44:02Z');
+    });
+  });
+
+  describe('stampOf', () => {
+    it('takes the last message of a turn', () => {
+      expect(stampOf([{ timestamp: 1 }, { timestamp: 2 }])).toBe(2);
+    });
+    it('says nothing without a usable time', () => {
+      expect(stampOf([])).toBeUndefined();
+      expect(stampOf([{ timestamp: 1 }, {}])).toBeUndefined();
+      expect(stampOf([{ timestamp: Number.NaN }])).toBeUndefined();
+      expect(stampOf([{ timestamp: 1e16 }])).toBeUndefined();
     });
   });
 

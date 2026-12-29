@@ -24,6 +24,7 @@
   },
   "files": [
     "extensions/message-timestamps/index.ts",
+    "roam",
     "README.md",
     "CHANGELOG.md",
     "LICENSE"
@@ -34,8 +35,8 @@
     ]
   },
   "scripts": {
-    "lint": "biome check extensions/",
-    "lint:fix": "biome check --write extensions/",
+    "lint": "biome check extensions/ roam/",
+    "lint:fix": "biome check --write extensions/ roam/",
     "typecheck": "tsc --noEmit",
     "test": "vitest run"
   },
