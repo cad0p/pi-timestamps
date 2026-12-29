@@ -24,6 +24,9 @@ import type {
   TurnEndEvent,
 } from '@earendil-works/pi-coding-agent';
 import { Text } from '@earendil-works/pi-tui';
+import { fmtUtc, stampOf } from '../../roam/stamps.ts';
+
+export { fmtUtc };
 
 export const DIM = '\x1b[2m';
 export const RESET = '\x1b[0m';
@@ -68,10 +71,6 @@ export function stripLegacyTimestamp<T extends Message['content']>(content: T): 
     }
   }
   return content;
-}
-
-export function fmtUtc(ts: number): string {
-  return new Date(ts).toISOString().replace(/\.\d{3}Z$/, 'Z');
 }
 
 let sessionManager: ReadonlySessionManager | undefined;
@@ -121,12 +120,10 @@ export default function (pi: ExtensionAPI) {
     const parent = entry.parentId ? sessionManager?.getEntry(entry.parentId) : undefined;
     // The parent message's timestamp is authoritative (user send time, tool
     // completion time, LLM completion time).
-    let ts: number | undefined = parent?.type === 'message' ? parent.message.timestamp : undefined;
     // Fallback: the marker's own append time. Only reachable when the parent
     // is unresolvable (retry-replaced message, rewind).
-    if (typeof ts !== 'number') {
-      ts = Date.parse(entry.timestamp);
-    }
+    const ts =
+      stampOf(parent?.type === 'message' ? [parent.message] : []) ?? Date.parse(entry.timestamp);
     if (Number.isNaN(ts)) {
       return undefined; // hide
     }

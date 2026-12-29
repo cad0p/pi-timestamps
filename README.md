@@ -39,6 +39,12 @@ pi -e npm:@cad0p/pi-timestamps
 2. Custom entries carry no data — the TUI renderer reconstructs the timestamp from the parent message's `timestamp` via the session manager
 3. At the `context` event, legacy v0.1.4 inline stamps are stripped from a deep copy — old sessions stay clean for the LLM
 
+## In Pi Roam
+
+`roam/` holds the same line for [Pi Roam](https://pi.dev): `stamps.ts` says which moment a line shows and how it is written, and the CLI extension uses that same file; `web.tsx` hands it to Pi Roam. There the line says how long ago it was ("16h ago"), and a press shows the UTC moment. It is read from the messages' own times, so chats from before have it too, and the model never sees it.
+
+It isn't installable on its own yet: Pi Roam has no place for a line under a turn, so `web.tsx` needs a Pi Roam that offers `turnTime` in `v1/web/transcript`. piercloud carries that as a patch.
+
 ## Migration from v0.1.4
 
 Sessions stamped by v0.1.4 keep rendering their inline dim timestamps; the legacy strip keeps them out of the LLM context. New stamps are data-less markers, so exported content stays clean.
