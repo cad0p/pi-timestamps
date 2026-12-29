@@ -1,7 +1,8 @@
 /**
  * The line and where it stands, for the pi CLI (extensions/message-timestamps) and Pi Roam (web.tsx) alike: one under
  * every message of a person and one under every turn of the agent (an answer with its tools' results), saying when the
- * last message above it was made. No imports, so that both load this same file.
+ * last message above it was made. Where Pi Roam folds several turns into one row, that row has its last finished turn's.
+ * No imports, so that both load this same file.
  */
 
 /** A moment as the line says it: "2026-06-05T21:44:02Z". */
